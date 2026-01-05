@@ -1,20 +1,19 @@
 name: llm_toolkit
 description: "A comprehensive Flutter SDK for running Large Language Models (LLMs) locally on mobile and desktop devices. Supports multiple inference engines including Gemma (TFLite) and Llama (GGUF) with integrated model discovery, download, and chat capabilities."
 version: 0.0.4
-homepage: https://github.com/DevMaan707/llm_toolkit
+homepage: https://github.com/varsha-komati/llm_toolkit
 
 environment:
   sdk: ^3.7.2
   flutter: ">=1.17.0"
 
 dependencies:
-  llama_cpp_dart: ^0.0.9
+  llama_cpp_dart: ^0.2.2
   flutter_gemma: ^0.9.0
   tflite_flutter: ^0.11.0
   dio: ^5.8.0
   http: ^1.1.0
   path_provider: ^2.1.1
-  #tflite_text_classification: ^0.0.2
   record: ^6.0.0
   fftea: ^1.0.0
 

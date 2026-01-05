@@ -39,9 +39,9 @@ class LlamaRagEngine implements RagEngine {
 
       _embeddingModel = Llama(
         embeddingModelPath,
-        embeddingModelParams,
-        embeddingContextParams,
-        SamplerParams(),
+        modelParams: embeddingModelParams,
+        contextParams: embeddingContextParams,
+        samplerParams: SamplerParams(),
       );
 
       // Initialize LLM model
@@ -57,9 +57,9 @@ class LlamaRagEngine implements RagEngine {
 
       _llmModel = Llama(
         llmModelPath,
-        llmModelParams,
-        llmContextParams,
-        llmSamplerParams,
+        modelParams: llmModelParams,
+        contextParams: llmContextParams,
+        samplerParams: llmSamplerParams,
       );
 
       _isInitialized = true;

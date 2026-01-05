@@ -244,8 +244,7 @@ class LlamaInferenceEngine extends BaseInferenceEngine {
         path: modelPath,
         modelParams: modelParams,
         contextParams: contextParams,
-        samplingParams: samplingParams,
-        format: ChatMLFormat(),
+        samplingParams: samplingParams
       );
 
       _debugLog('Step 6: Initializing LlamaParent (isolate)...');
