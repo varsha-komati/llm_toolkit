@@ -1,13 +1,13 @@
-class ModelInfo {
+class ModelDetails {
   final String id;
   final String name;
   final String description;
   final List<String> tags;
   final int downloads;
-  final List<ModelFile> files;
+  final List<ModelFileData> files;
   final String provider;
 
-  ModelInfo({
+  ModelDetails({
     required this.id,
     required this.name,
     required this.description,
@@ -17,18 +17,18 @@ class ModelInfo {
     required this.provider,
   });
 
-  List<ModelFile> get ggufFiles =>
+  List<ModelFileData> get ggufFiles =>
       files
           .where((file) => file.filename.toLowerCase().endsWith('.gguf'))
           .toList();
 
-  List<ModelFile> get tfliteFiles =>
+  List<ModelFileData> get tfliteFiles =>
       files
           .where((file) => file.filename.toLowerCase().endsWith('.tflite'))
           .toList();
 
-  List<ModelFile> get compatibleFiles {
-    final compatible = <ModelFile>[];
+  List<ModelFileData> get compatibleFiles {
+    final compatible = <ModelFileData>[];
     compatible.addAll(ggufFiles);
     compatible.addAll(tfliteFiles);
     return compatible;
@@ -39,12 +39,12 @@ class ModelInfo {
   bool get hasCompatibleFiles => compatibleFiles.isNotEmpty;
 }
 
-class ModelFile {
+class ModelFileData {
   final String filename;
   final int size;
   final String downloadUrl;
 
-  ModelFile({
+  ModelFileData({
     required this.filename,
     required this.size,
     required this.downloadUrl,

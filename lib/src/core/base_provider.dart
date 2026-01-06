@@ -1,9 +1,9 @@
-import 'model_info.dart';
+import 'model_details.dart';
 import 'search_query.dart';
 
 abstract class BaseModelProvider {
-  Future<List<ModelInfo>> searchModels(SearchQuery query);
-  Future<ModelInfo> getModelDetails(String modelId);
+  Future<List<ModelDetails>> searchModels(SearchQuery query);
+  Future<ModelDetails> getModelDetails(String modelId);
   Future<String> downloadModel(
     String modelId,
     String filename, {

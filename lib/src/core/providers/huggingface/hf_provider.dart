@@ -5,7 +5,7 @@ import 'dart:io';
 import '../../../../llm_toolkit.dart';
 import '../../../exceptions/llm_toolkit_exceptions.dart';
 import '../../base_provider.dart';
-import '../../model_info.dart';
+import '../../model_details.dart';
 import '../../search_query.dart';
 
 class HuggingFaceProvider extends BaseModelProvider {
@@ -24,7 +24,7 @@ class HuggingFaceProvider extends BaseModelProvider {
       );
 
   @override
-  Future<List<ModelInfo>> searchModels(SearchQuery query) async {
+  Future<List<ModelDetails>> searchModels(SearchQuery query) async {
     try {
       print('Searching for: ${query.searchTerm}');
 
@@ -35,7 +35,7 @@ class HuggingFaceProvider extends BaseModelProvider {
         query.searchTerm, // Also search without format suffix
       ];
 
-      List<ModelInfo> allModels = [];
+      List<ModelDetails> allModels = [];
 
       for (String searchTerm in searches) {
         try {
@@ -69,14 +69,14 @@ class HuggingFaceProvider extends BaseModelProvider {
               if (allModels.any((m) => m.id == modelId)) continue;
 
               final detailResponse = await _dio.get('/models/$modelId');
-              final modelInfo = _parseModelInfo(detailResponse.data);
+              final ModelDetails = _parseModelInfo(detailResponse.data);
 
               // Accept both GGUF and TFLite models
-              if (modelInfo.ggufFiles.isNotEmpty ||
-                  modelInfo.tfliteFiles.isNotEmpty) {
-                allModels.add(modelInfo);
+              if (ModelDetails.ggufFiles.isNotEmpty ||
+                  ModelDetails.tfliteFiles.isNotEmpty) {
+                allModels.add(ModelDetails);
                 print(
-                  '✅ Added ${modelInfo.name} with ${modelInfo.files.length} files',
+                  '✅ Added ${ModelDetails.name} with ${ModelDetails.files.length} files',
                 );
               }
             } catch (e) {
@@ -91,7 +91,7 @@ class HuggingFaceProvider extends BaseModelProvider {
       }
 
       // Remove duplicates and sort by downloads
-      final uniqueModels = <String, ModelInfo>{};
+      final uniqueModels = <String, ModelDetails>{};
       for (final model in allModels) {
         if (!uniqueModels.containsKey(model.id)) {
           uniqueModels[model.id] = model;
@@ -111,7 +111,7 @@ class HuggingFaceProvider extends BaseModelProvider {
   }
 
   @override
-  Future<ModelInfo> getModelDetails(String modelId) async {
+  Future<ModelDetails> getModelDetails(String modelId) async {
     try {
       final response = await _dio.get('/models/$modelId');
       return _parseModelInfo(response.data);
@@ -180,7 +180,7 @@ class HuggingFaceProvider extends BaseModelProvider {
         lowerFilename.endsWith('.tflite');
   }
 
-  ModelInfo _parseModelInfo(Map<String, dynamic> json) {
+  ModelDetails _parseModelInfo(Map<String, dynamic> json) {
     final filesData = json['siblings'] as List? ?? json['files'] as List? ?? [];
 
     final files =
@@ -192,7 +192,7 @@ class HuggingFaceProvider extends BaseModelProvider {
               (file['lfs']?['size'] as num?)?.toInt() ??
               0;
 
-          return ModelFile(
+          return ModelFileData(
             filename: filename,
             size: size,
             downloadUrl:
@@ -200,7 +200,7 @@ class HuggingFaceProvider extends BaseModelProvider {
           );
         }).toList();
 
-    return ModelInfo(
+    return ModelDetails(
       id: json['id'] ?? '',
       name: (json['id'] as String?)?.split('/').last ?? 'Unknown Model',
       description: json['description'] ?? 'No description available',

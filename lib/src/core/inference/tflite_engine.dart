@@ -19,14 +19,12 @@ class TFLiteInferenceEngine extends BaseInferenceEngine {
 
     try {
       // Use flutter_gemma's ModelFileManager for TFLite models
-      final modelManager = FlutterGemmaPlugin.instance.modelManager;
+      FlutterGemma.installModel(modelType: ModelType.gemmaIt).fromFile(modelPath);
+      final model = await FlutterGemma.isModelInstalled(modelPath.split("/").last);
 
-      print('Installing TFLite model at path: $modelPath');
-      await modelManager.setModelPath(modelPath);
 
       // Verify installation
-      final isInstalled = await modelManager.isModelInstalled;
-      if (!isInstalled) {
+      if (!model) {
         throw InferenceException('TFLite model not properly installed');
       }
 

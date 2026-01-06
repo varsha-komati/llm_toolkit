@@ -5,8 +5,8 @@ import '../../services/llm_service.dart';
 import 'package:path_provider/path_provider.dart';
 
 class FileCard extends StatelessWidget {
-  final ModelInfo model;
-  final ModelFile file;
+  final ModelDetails model;
+  final ModelFileData file;
   final LLMService llmService;
 
   const FileCard({

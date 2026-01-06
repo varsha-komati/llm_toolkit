@@ -15,7 +15,7 @@ class LLMService extends ChangeNotifier {
   final AppLogger _logger = AppLogger();
 
   // State
-  List<ModelInfo> _searchModels = [];
+  List<ModelDetails> _searchModels = [];
   List<LocalModel> _downloadedModels = [];
   List<RecommendedModel> _recommendedModels = [];
   String? _loadedModelPath;
@@ -32,7 +32,7 @@ class LLMService extends ChangeNotifier {
   StreamSubscription<String>? _currentGenerationSubscription;
 
   // Getters
-  List<ModelInfo> get searchModels => _searchModels;
+  List<ModelDetails> get searchModels => _searchModels;
   List<LocalModel> get downloadedModels => _downloadedModels;
   List<RecommendedModel> get recommendedModels => _recommendedModels;
   String? get loadedModelPath => _loadedModelPath;
@@ -126,7 +126,7 @@ class LLMService extends ChangeNotifier {
     }
   }
 
-  Future<void> downloadAndLoadModel(ModelInfo model, String filename) async {
+  Future<void> downloadAndLoadModel(ModelDetails model, String filename) async {
     final downloadKey = '${model.id}_$filename';
     _logger.info('⬇️ Starting download: ${model.name} - $filename');
 
@@ -189,8 +189,7 @@ class LLMService extends ChangeNotifier {
 
     try {
       FilePickerResult? result = await FilePicker.platform.pickFiles(
-        type: FileType.custom,
-        allowedExtensions: ['gguf', 'tflite'],
+        type: FileType.any,
         allowMultiple: false,
       );
 
@@ -402,7 +401,7 @@ class LLMService extends ChangeNotifier {
         'bartowski',
       ];
 
-      List<ModelInfo> allModels = [];
+      List<ModelDetails> allModels = [];
 
       for (String searchTerm in searches) {
         try {
@@ -418,7 +417,7 @@ class LLMService extends ChangeNotifier {
         }
       }
 
-      final uniqueModels = <String, ModelInfo>{};
+      final uniqueModels = <String, ModelDetails>{};
       for (final model in allModels) {
         if (!uniqueModels.containsKey(model.id)) {
           uniqueModels[model.id] = model;

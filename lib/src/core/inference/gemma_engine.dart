@@ -23,14 +23,12 @@ class GemmaInferenceEngine extends BaseInferenceEngine {
 
     try {
       // Use the correct ModelFileManager from flutter_gemma directly
-      final modelManager = FlutterGemmaPlugin.instance.modelManager;
+      FlutterGemma.installModel(modelType: ModelType.gemmaIt).fromFile(modelPath);
+      final model = await FlutterGemma.isModelInstalled(modelPath.split("/").last);
 
-      print('Installing model at path: $modelPath');
-      await modelManager.setModelPath(modelPath);
 
       // Verify installation
-      final isInstalled = await modelManager.isModelInstalled;
-      if (!isInstalled) {
+      if (!model) {
         throw InferenceException(
           'Model not properly installed in ModelFileManager',
         );

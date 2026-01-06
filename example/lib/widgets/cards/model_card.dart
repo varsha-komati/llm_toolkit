@@ -5,7 +5,7 @@ import '../../utils/formatters.dart';
 import 'file_card.dart';
 
 class ModelCard extends StatefulWidget {
-  final ModelInfo model;
+  final ModelDetails model;
   final LLMService llmService;
 
   const ModelCard({Key? key, required this.model, required this.llmService})

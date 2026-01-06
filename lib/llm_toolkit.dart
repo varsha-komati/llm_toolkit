@@ -1,7 +1,7 @@
 library llm_toolkit;
 
 export 'src/core/base_provider.dart';
-export 'src/core/model_info.dart';
+export 'src/core/model_details.dart';
 export 'src/core/config.dart';
 export 'src/core/search_query.dart';
 export 'src/core/model_detector.dart';
@@ -14,7 +14,7 @@ import 'src/core/inference/inference_manager.dart';
 import 'src/core/inference/gemma_engine.dart';
 import 'src/core/inference/tflite_engine.dart';
 import 'src/core/inference/tflite_asr_engine.dart';
-import 'src/core/model_info.dart';
+import 'src/core/model_details.dart';
 import 'src/core/config.dart';
 import 'src/core/providers/huggingface/hf_provider.dart';
 import 'src/core/search_query.dart';
@@ -52,7 +52,7 @@ class LLMToolkit {
   }
 
   // Rest of your methods remain the same...
-  Future<List<ModelInfo>> searchModels(
+  Future<List<ModelDetails>> searchModels(
     String query, {
     String? provider,
     ModelFormat? format,
@@ -72,7 +72,7 @@ class LLMToolkit {
       return await p.searchModels(searchQuery);
     }
 
-    final results = <ModelInfo>[];
+    final results = <ModelDetails>[];
     for (final p in _providers.values) {
       try {
         final providerResults = await p.searchModels(searchQuery);
@@ -87,7 +87,7 @@ class LLMToolkit {
   }
 
   Future<String> downloadModel(
-    ModelInfo model,
+      ModelDetails model,
     String filename, {
     ProgressCallback? onProgress,
   }) async {
